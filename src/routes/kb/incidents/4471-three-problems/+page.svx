@@ -1,0 +1,69 @@
+---
+layout: runbook
+title: '#4471 · three problems merged as one'
+owner: support desk
+status: proposed
+reviewed: 2026-11-19
+signature: v1.eyJzdWIiOiIzNjMyIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTUxMTI2MTUsImV4cCI6MTc5NTE5OTAxNX0.7uq4pJVhuxh-SZZlfHtain7ekH1CQHOjrQbK_T5t2zk
+---
+
+<script>
+  import ProblemSplit from '#lib/kb/ProblemSplit.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+[#4471](/kb/incidents/4471) is marked known, with one fix queued. The reports inside it say
+otherwise: they describe three problems, and only one of them is the one the fix targets.
+
+<Callout>
+Do not close #4471 as fixed. Each problem below needs its own ticket and its own owner.
+</Callout>
+
+## What the reports hold
+
+<ProblemSplit ticket={4471} />
+
+Counts come from the exported reports, each report counted once. The ticket system's export
+pages overlap, so the same report can appear twice; one id is one report.
+
+## 1 · parser: dates read month first
+
+The shared parser reads every date month first, and every tenant in this export writes the day
+first. A booking for 7 April lands on 4 July. This is the problem the queued fix
+("parse dd/mm for eu locales") addresses. It reaches the app, email and form channels, on both
+booking forms.
+
+## 2 · hint: the booking-v3 form teaches the wrong order
+
+Tenants on the booking-v3 form see `MM/DD/YYYY` printed under the date field, so their people
+type the month first, even though the tenant writes the day first. Fixing the parser does not
+change what the hint tells people to type. These reports arrive only through the form channel.
+The engineering update calls this "won't fix: booking-v3 form retired". That is a decision for
+engineering to confirm; the reports show tenants still affected.
+
+## 3 · one-day: a move of one day, not a flipped month
+
+A few reporters describe a booking that moves by a single day, not by a swapped month: a
+reminder that is a day off, a client in Lisbon and a client in Toronto told different days.
+The desk's own note already sets these reports apart. No date-format cause explains them. The
+likely cause is time zones, but the export does not show it, so this page does not claim it.
+
+## Why they were merged
+
+The desk merges on subject line alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
+Reporters across three different problems wrote the same few subjects, so one thread absorbed
+them all. Intake's browser tag does not separate them either: it guesses from the reporter's
+browser, and the table above shows it disagreeing with the cause.
+
+## Tickets
+
+One ticket per problem sits in the repo this page lives in, each with its report count.
+
+## Lessons
+
+- A count in a ticket title is a claim. Re-count by cause before you call a ticket known.
+- Subject-line merging is fast, and it hides second and third problems. Check the body before
+  you merge a large ticket.
+
+<RenderStamp {signature} />

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../_app/immutable/entry/start.DusMi4uA.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CPXvEDJS.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DgCzstwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DbW6F4d1.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.BfdP-SpA.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BGJdLNBO.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BTrjoP_y.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BNWgJQ2R.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/B8jWa-hV.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.BwLoyydG.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Bc_2AqN2.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/6.BOdSgTC8.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CikL3r51.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BbOOeY-J.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/iXEz_PUP.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/iXLSwIXB.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CY8XGGNJ.js" rel="modulepreload">
+		<!--e2jw2j--><!----><title>#4471 · three problems merged as one · support kb</title>
+		<link href="../../_app/immutable/assets/runbook.BhhgOc_n.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/Callout.yLErXQDM.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/RenderStamp.CMZ6TBbc.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/6.D0VtcDll.css" rel="stylesheet">
+  </head>
+  <body><!--[--><!--[0--><!--[--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · three problems merged as one</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status proposed svelte-e2jw2j">proposed</span> <span class="svelte-e2jw2j">reviewed 2026-11-19 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><p><a href="/kb/incidents/4471">#4471</a> is marked known, with one fix queued. The reports inside it say
+otherwise: they describe three problems, and only one of them is the one the fix targets.</p> <aside class="note svelte-17bri61"><!---->Do not close #4471 as fixed. Each problem below needs its own ticket and its own owner.<!----></aside><!----> <h2>What the reports hold</h2> <p class="sum svelte-h3x27m"><strong>412</strong> reports in #4471 · <strong>3</strong> problems</p> <table><thead><tr><th>problem</th><th>reports</th><th>channels</th><th>tagged by intake as</th><th>tenants</th><th>seen</th></tr></thead><tbody><!--[--><tr><td><code>parser</code></td><td>374</td><td class="tags svelte-h3x27m">app ×202 · email ×147 · form ×25</td><td class="tags svelte-h3x27m">parser ×351 · hint ×23</td><td>11</td><td>2026-04-01 → 2026-10-04</td></tr><tr><td><code>hint</code></td><td>33</td><td class="tags svelte-h3x27m">form ×33</td><td class="tags svelte-h3x27m">hint ×18 · parser ×15</td><td>3</td><td>2026-04-17 → 2026-09-22</td></tr><tr><td><code>one-day</code></td><td>5</td><td class="tags svelte-h3x27m">email ×3 · app ×2</td><td class="tags svelte-h3x27m">parser ×5</td><td>5</td><td>2026-04-02 → 2026-10-04</td></tr><!--]--></tbody></table><!----> <p>Counts come from the exported reports, each report counted once. The ticket system’s export
+pages overlap, so the same report can appear twice; one id is one report.</p> <h2>1 · parser: dates read month first</h2> <p>The shared parser reads every date month first, and every tenant in this export writes the day
+first. A booking for 7 April lands on 4 July. This is the problem the queued fix
+(“parse dd/mm for eu locales”) addresses. It reaches the app, email and form channels, on both
+booking forms.</p> <h2>2 · hint: the booking-v3 form teaches the wrong order</h2> <p>Tenants on the booking-v3 form see <code>MM/DD/YYYY</code> printed under the date field, so their people
+type the month first, even though the tenant writes the day first. Fixing the parser does not
+change what the hint tells people to type. These reports arrive only through the form channel.
+The engineering update calls this “won’t fix: booking-v3 form retired”. That is a decision for
+engineering to confirm; the reports show tenants still affected.</p> <h2>3 · one-day: a move of one day, not a flipped month</h2> <p>A few reporters describe a booking that moves by a single day, not by a swapped month: a
+reminder that is a day off, a client in Lisbon and a client in Toronto told different days.
+The desk’s own note already sets these reports apart. No date-format cause explains them. The
+likely cause is time zones, but the export does not show it, so this page does not claim it.</p> <h2>Why they were merged</h2> <p>The desk merges on subject line alone (<a href="/kb/decisions/0001-dedupe-by-subject">decision 0001</a>).
+Reporters across three different problems wrote the same few subjects, so one thread absorbed
+them all. Intake’s browser tag does not separate them either: it guesses from the reporter’s
+browser, and the table above shows it disagreeing with the cause.</p> <h2>Tickets</h2> <p>One ticket per problem sits in the repo this page lives in, each with its report count.</p> <h2>Lessons</h2> <ul><li>A count in a ticket title is a claim. Re-count by cause before you call a ticket known.</li> <li>Subject-line merging is fast, and it hides second and third problems. Check the body before
+you merge a large ticket.</li></ul> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-NZ0H-VZ20</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_18e8b23 = {
+						base: new URL("../..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DusMi4uA.js"),
+						import("../../_app/immutable/entry/app.BfdP-SpA.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 6],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</body>
+</html>
